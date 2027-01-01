@@ -1,0 +1,15 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
+import { spawn, spawnSync } from 'node:child_process';
+const root = path.resolve(import.meta.dirname, '..'), CLI = path.join(root, 'scripts/ghosts.mjs');
+const shop = async (port, env) => { const p = spawn('node', [path.join(root, 'demo/server.mjs')], { env: { ...process.env, PORT: port, ...env } }); await new Promise(r => p.stdout.once('data', r)); return p; };
+const haunt = port => { const cwd = fs.mkdtempSync(path.join(os.tmpdir(), 'gh-')); const r = spawnSync('node', [CLI, 'haunt', `http://localhost:${port}`, '--fast'], { cwd, encoding: 'utf8', env: { ...process.env, NODE_PATH: '' } }); assert.equal(r.status, 0, r.stderr); const d = path.join(cwd, '.ghosts'), run = fs.readdirSync(d).find(f => f !== '.gitignore'); return { ...JSON.parse(fs.readFileSync(path.join(d, run, 'findings.json'))), dir: path.join(d, run) }; };
+test('each habit finds its own bug, with a recording', async () => { const s = await shop(4331, {}); try { const r = haunt(4331), by = id => r.ghosts.find(g => g.id === id).findings.map(f => f.key.split(':')[0]);
+  assert.ok(by('ivy').includes('twice')); assert.ok(by('ken').includes('tab')); assert.ok(by('tess').includes('wide')); assert.ok(by('bob').includes('lost')); assert.ok(by('charlie').includes('http'));
+  assert.ok(!r.problems.some(p => /^(cover|slow|stop)/.test(p.key)), JSON.stringify(r.problems.map(p => p.key)));
+  for (const g of r.ghosts) assert.ok(fs.statSync(path.join(r.dir, g.video)).size > 5000); } finally { s.kill(); } });
+test('the repaired shop gets no complaints', async () => { const s = await shop(4332, { FIXED: '1' }); try { assert.deepEqual(haunt(4332).problems, []); } finally { s.kill(); } });
+test('will not visit a stranger’s site', () => { assert.equal(spawnSync('node', [CLI, 'haunt', 'https://example.com']).status, 1); });

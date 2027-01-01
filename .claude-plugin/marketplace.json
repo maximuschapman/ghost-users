@@ -1,0 +1,14 @@
+{
+  "name": "ghost-users",
+  "owner": {
+    "name": "maximuschapman"
+  },
+  "description": "Simulated people use your app in a real browser and bring back recordings of where it broke.",
+  "plugins": [
+    {
+      "name": "ghost-users",
+      "source": "./",
+      "description": "Simulated people use your app in a real browser and bring back recordings of where it broke."
+    }
+  ]
+}

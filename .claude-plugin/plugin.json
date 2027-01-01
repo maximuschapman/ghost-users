@@ -1,0 +1,18 @@
+{
+  "name": "ghost-users",
+  "version": "0.1.0",
+  "description": "Simulated people use your app in a real browser and bring back recordings of where it broke.",
+  "license": "MIT",
+  "keywords": [
+    "testing",
+    "browser",
+    "personas",
+    "accessibility",
+    "playwright"
+  ],
+  "author": {
+    "name": "maximuschapman"
+  },
+  "homepage": "https://github.com/maximuschapman/ghost-users",
+  "repository": "https://github.com/maximuschapman/ghost-users"
+}
