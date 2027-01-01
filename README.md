@@ -22,6 +22,8 @@ node scripts/ghosts.mjs haunt http://localhost:4321
 
 Run them in two terminals. The demo plant shop has real bugs in it. Start it with `FIXED=1` to see the ghosts come back with nothing.
 
+## The ghosts
+
 | Ghost | Habit | Catches |
 |---|---|---|
 | Impatient Ivy | Double-clicks everything | Orders placed twice |
